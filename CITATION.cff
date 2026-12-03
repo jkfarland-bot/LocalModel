@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this software, please cite it as below."
-title: "LocalModel: a Lean 4 formalization of cosets, shadows and conditioned models for characters of fixed order"
+title: "LocalModel: a Lean 4 formalization of the local model and the constants of fixed-order mean values of L(1, chi)"
 authors:
   - family-names: Farland
     given-names: Joseph S.
@@ -13,7 +13,8 @@ keywords:
   - Dirichlet L-functions
   - characters of fixed order
   - random Euler products
-  - roots of unity
+  - Euler products
+  - Bernoulli numbers
   - Lean 4
   - Mathlib
   - formal verification

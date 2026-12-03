@@ -2,7 +2,7 @@
 version: "v0.4"
 
 project:
-  name: "LocalModel: cosets, shadows and conditioned models for characters of fixed order"
+  name: "LocalModel: the local model and the constants of fixed-order mean values of L(1, chi)"
   description: >-
     cosetAvg_eq: for |x| < 1, cosetAvg s n k x = (1 - x^{2s})/(1 - x²) · |1 - ρ_n^k x^s|⁻² (the
     coset average). muAvg_tower: muAvg (s n) x = (1 - x^{2s})/(1 - x²) · muAvg n (x^s) (the tower of
@@ -15,10 +15,30 @@ project:
     (1 + εx²)²/(1 + x⁴) and u(±i) = 1. order_eight_not_rigid: ζ₈ and ζ₈³ lie in the same fiber z⁴ =
     -1 but their local factors differ at x = 1/3. model_indicator: for a family D of finite sets
     closed under symmetric difference and a ±1-valued f multiplicative for symmetric difference,
-    ∑_{δ ∈ D} f(δ) is |D| if f ≡ 1 and 0 otherwise. local_covariance: for z uniform on μ₄, Cov(a, b)
-    = (b₊ - b₋)(a(1) + a(-1) - 2a(i))/8 when b depends on z². local_convexity: 2 localTerm i x <
-    localTerm 1 x + localTerm (-1) x for 0 < |x| < 1. prod_correlation: strict positive correlation
-    of independent local factors passes to finite products.
+    ∑_{δ ∈ D} f(δ) is |D| if f ≡ 1 and 0 otherwise. local_convexity: 2 localTerm i x < localTerm 1 x
+    + localTerm (-1) x for 0 < |x| < 1. hasProd_shadow: ∏_{q ≥ 3} (1 + q⁻⁴)/(1 - q⁻⁴)² = 35π⁴/3264.
+    hasProd_one_add_sq: ∏_{q ≥ 3} (1 + q⁻²) = 12/π². shadow_constants: 7π⁴/1020, 7/136, the shadow
+    normalization, 50/41, 32/41, 175/2788 and 28/697. fiberFactor_eq: fiberFactor r q ε = 1 + ε κ_q
+    for ε = ±1 and even r. fiberFactor_avg: the two fiber factors average to 1. hasProd_familyModel:
+    the Euler product of the family model with the fixed signs. familyConst_rat: for even r the
+    family constant is a rational multiple of ζ(2). correctionFactor_list: 700/697, 252252/252215,
+    1859715/1859138. louboutin_normalized: 35π²/272, 700π²/6273, 28028π²/252215. fiber_values: the
+    fiber factors 9/17, 25/17, 81/65, 49/65, 289/257. even_family_constants: 4, 4/9, 20/9, 175/612,
+    35/68, 35/612 (the 9 : 1 split), 7/36, 35/136 and the factor 5. hasProd_odd_zeta_two: ∏_{q ≥ 3}
+    (1 - q⁻²)⁻¹ = π²/8. hasProd_odd_mean_square: the odd-prime mean square 3π²/16.
+    hasProd_twoclass_denominator: the product of the two-class denominators 768/π⁶.
+    twoclass_local_mean: the two-class local mean as a rational function. twoclass_means: π/4, 3/4,
+    π²/24, π²/48. hasProd_tower: the Euler product of the level 2^a. towerConst_eq: C_a = (1/6)
+    ζ(2^a)²/ζ(2^{a+1}) · f_{2^{a-1}}(2)/f_{2^a}(2). towerConst_three: C₃ = 702559/3718276.
+    tendsto_towerConst: C_a → 1/6. kappa_values: κ₃ = 3/5, κ₇ = 7/25 at r = 2. fortytwo_constants:
+    73π²/150, 26π²/75 and the ratio 73/52 for M = 42. mulChar_apply_neg_one: χ(-1) = (-1)^{(p-1)/ord
+    χ} modulo an odd prime. oddFamily_legendre_odd: the fixed odd primes of the odd family, by
+    quadratic reciprocity. oddFamily_legendre_two: the value of (2/p) on the odd family.
+    mulChar_neg_one_iff: a character trivial on the subgroup of index m is odd iff v₂(ord χ) =
+    v₂(m). card_odd_chars: there are m/2 odd characters trivial on the subgroup of index m.
+    sum_totient_two_adic: ∑_{e ∣ m, v₂(e) = v₂(m)} φ(e) = m/2. Csub_rat: C_sub(m) ∈ π² ℚ for every
+    even m. Csub_four: C_sub(4) = 7π²/68. towerConst_four: C₄ =
+    339472339126043743/2020983092312954116.
   authors:
     - "Joseph S. Farland"
   license: "Apache-2.0"
@@ -27,7 +47,7 @@ project:
 
 classification:
   arxiv: ["math.NT"]
-  msc2020: ["11M06", "11N37", "11R18", "68V20"]
+  msc2020: ["11M06", "11N37", "11B68", "68V20"]
 
 sources:
   - title: "A mean value for the relative class numbers of imaginary cyclic quartic fields of prime conductor"
@@ -38,8 +58,9 @@ sources:
     relationship: "formalizes"
     note: >-
       The paper and this formalization have the same author. Formalized from it: muAvg_tower,
-      weighted_tower, quartic_rigidity, conditioning_factors. The limits over primes and all
-      analytic statements of the paper are not formalized.
+      weighted_tower, quartic_rigidity, conditioning_factors, hasProd_shadow, hasProd_one_add_sq,
+      shadow_constants. The limits over primes and all analytic statements of the paper are not
+      formalized.
     license: "CC-BY-4.0"
     author_endorsement: "participated"
   - title: "Moments and joint laws of quartic L-values and of characters of order 2^a"
@@ -50,8 +71,10 @@ sources:
     relationship: "formalizes"
     note: >-
       The paper and this formalization have the same author. Formalized from it: weighted_tower,
-      local_covariance, local_convexity, prod_correlation. The limits over primes and all analytic
-      statements of the paper are not formalized.
+      local_convexity, even_family_constants, hasProd_odd_zeta_two, hasProd_odd_mean_square,
+      hasProd_twoclass_denominator, twoclass_local_mean, twoclass_means, hasProd_tower,
+      towerConst_eq, towerConst_three, tendsto_towerConst, towerConst_four. The limits over primes
+      and all analytic statements of the paper are not formalized.
     license: "CC-BY-4.0"
     author_endorsement: "participated"
   - title: "Fixed-order families: local laws, family conditions, and mean values of L(1, chi)"
@@ -62,8 +85,9 @@ sources:
     relationship: "formalizes"
     note: >-
       The paper and this formalization have the same author. Formalized from it: cosetAvg_eq,
-      muAvg_tower, cosetAvg_fiber, jointSix_eq, order_eight_not_rigid. The limits over primes and
-      all analytic statements of the paper are not formalized.
+      muAvg_tower, cosetAvg_fiber, jointSix_eq, order_eight_not_rigid, fiberFactor_eq,
+      fiberFactor_avg, hasProd_familyModel, fiber_values. The limits over primes and all analytic
+      statements of the paper are not formalized.
     license: "CC-BY-4.0"
     author_endorsement: "participated"
   - title: "Mean squares of Dirichlet L-functions at s = 1 over characters of fixed order and over subgroups"
@@ -74,8 +98,11 @@ sources:
     relationship: "formalizes"
     note: >-
       The paper and this formalization have the same author. Formalized from it: cosetAvg_fiber,
-      model_indicator. The limits over primes and all analytic statements of the paper are not
-      formalized.
+      model_indicator, hasProd_familyModel, familyConst_rat, correctionFactor_list,
+      louboutin_normalized, kappa_values, fortytwo_constants, mulChar_apply_neg_one,
+      oddFamily_legendre_odd, oddFamily_legendre_two, mulChar_neg_one_iff, card_odd_chars,
+      sum_totient_two_adic, Csub_rat, Csub_four. The limits over primes and all analytic statements
+      of the paper are not formalized.
     license: "CC-BY-4.0"
     author_endorsement: "participated"
 
@@ -93,7 +120,13 @@ status:
     ψ_δ(z) for the conditioned families is documented, not formalized. Not formalized: the higher
     local moments E|1 - z/q|^{-2k} (checked in high precision), the joint factors F_r for r ≥ 8
     (checked as exact power series to degree 120), and Lemma quad (iii) of the averaging paper
-    (checked for M = 8, ..., 120).
+    (checked for M = 8, ..., 120). Every constant is an identity of Euler products or of rationals;
+    that these products are the limits of the mean values over primes is proved in the papers, not
+    here. The character lemmas are stated for characters modulo a prime (MulChar (ZMod p) ℂ); the
+    decomposition by order is stated through orders and counts. The local covariance identity of
+    Paper VII and the passage of positive correlation to products are proved in the development
+    (local_covariance', prod_correlation') but are not among the compared statements; only
+    local_convexity, which decides the sign, is.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: []
@@ -125,7 +158,13 @@ fidelity:
     identification with χ_δ(a) ψ_δ(z) for the conditioned families is documented, not formalized.
     Not formalized: the higher local moments E|1 - z/q|^{-2k} (checked in high precision), the joint
     factors F_r for r ≥ 8 (checked as exact power series to degree 120), and Lemma quad (iii) of the
-    averaging paper (checked for M = 8, ..., 120).
+    averaging paper (checked for M = 8, ..., 120). Every constant is an identity of Euler products
+    or of rationals; that these products are the limits of the mean values over primes is proved in
+    the papers, not here. The character lemmas are stated for characters modulo a prime (MulChar
+    (ZMod p) ℂ); the decomposition by order is stated through orders and counts. The local
+    covariance identity of Paper VII and the passage of positive correlation to products are proved
+    in the development (local_covariance', prod_correlation') but are not among the compared
+    statements; only local_convexity, which decides the sign, is.
 
 review:
   status: "self-assessed"
@@ -137,11 +176,15 @@ review:
     shadow identities for all r ≤ 24 and s ∣ r as power series to x⁸⁰ in ℤ[w]/(w^{r/s} - 1), the
     fiber, rigidity and conditioning factors and the local covariance symbolically, Lemma model (i)
     on the finite groups ∏_{q ∣ M} μ_r for M ≤ 120, the joint factors F₄ to F₁₂ against exact counts
-    to degree 120, and the local moments in 60-digit arithmetic. No external referee has reviewed
-    the formalization. These are elementary identities about averages over roots of unity. The coset
-    average is the partial-fraction argument of FixedOrderFactor applied on a coset; no novelty is
-    claimed for the identities as such. What is offered is the machine-checked form in which the
-    author's papers cite them.
+    to degree 120, and the local moments in 60-digit arithmetic; and every constant in exact
+    rational arithmetic, the parity lemma for all p < 3000, Lemma oddT for r ≤ 30 and p < 20000, the
+    decomposition by order for p < 400, and C_sub(m) as π² times a rational. No external referee has
+    reviewed the formalization. These are elementary identities about averages over roots of unity.
+    The coset average is the partial-fraction argument of FixedOrderFactor applied on a coset; no
+    novelty is claimed for the identities as such. What is offered is the machine-checked form in
+    which the author's papers cite them. The constants are the author's; each is a finite
+    computation from ζ(2k) ∈ π^{2k} ℚ and FixedOrderFactor's Euler products. The character lemmas
+    are classical. What is offered is the checked list that the papers cite.
 
 alignment:
   namespace: "LocalModel"
@@ -183,14 +226,130 @@ alignment:
       module: "Challenge"
       status: "proved"
     - source: "Paper VII, Lemma localcov"
-      lean: "LocalModel.local_covariance"
-      module: "Challenge"
-      status: "proved"
-    - source: "Paper VII, Lemma localcov"
       lean: "LocalModel.local_convexity"
       module: "Challenge"
       status: "proved"
-    - source: "Paper VII, Lemma localcov (product step)"
-      lean: "LocalModel.prod_correlation"
+    - source: "Paper VI, Corollary shadow"
+      lean: "LocalModel.hasProd_shadow"
+      module: "Challenge"
+      status: "proved"
+    - source: "Paper VI, Theorem shadow (proof)"
+      lean: "LocalModel.hasProd_one_add_sq"
+      module: "Challenge"
+      status: "proved"
+    - source: "Paper VI, Corollary shadow and Theorem shadow"
+      lean: "LocalModel.shadow_constants"
+      module: "Challenge"
+      status: "proved"
+    - source: "Paper XI, Lemma factors (ii)"
+      lean: "LocalModel.fiberFactor_eq"
+      module: "Challenge"
+      status: "proved"
+    - source: "Paper XI, Lemma factors (ii)"
+      lean: "LocalModel.fiberFactor_avg"
+      module: "Challenge"
+      status: "proved"
+    - source: "averaging paper, Theorem general; Paper XI, Theorem mean"
+      lean: "LocalModel.hasProd_familyModel"
+      module: "Challenge"
+      status: "proved"
+    - source: "averaging paper, Theorem general"
+      lean: "LocalModel.familyConst_rat"
+      module: "Challenge"
+      status: "proved"
+    - source: "averaging paper, Corollary ratio"
+      lean: "LocalModel.correctionFactor_list"
+      module: "Challenge"
+      status: "proved"
+    - source: "averaging paper, Corollary ratio"
+      lean: "LocalModel.louboutin_normalized"
+      module: "Challenge"
+      status: "proved"
+    - source: "Paper XI, after Lemma factors"
+      lean: "LocalModel.fiber_values"
+      module: "Challenge"
+      status: "proved"
+    - source: "Paper VII, Corollary evenmeans and Theorem thetalaw"
+      lean: "LocalModel.even_family_constants"
+      module: "Challenge"
+      status: "proved"
+    - source: "Paper VII, Proposition twoclass"
+      lean: "LocalModel.hasProd_odd_zeta_two"
+      module: "Challenge"
+      status: "proved"
+    - source: "Paper VII, Proposition twoclass"
+      lean: "LocalModel.hasProd_odd_mean_square"
+      module: "Challenge"
+      status: "proved"
+    - source: "Paper VII, Corollary oddreal"
+      lean: "LocalModel.hasProd_twoclass_denominator"
+      module: "Challenge"
+      status: "proved"
+    - source: "Paper VII, Proposition twoclass"
+      lean: "LocalModel.twoclass_local_mean"
+      module: "Challenge"
+      status: "proved"
+    - source: "Paper VII, Proposition twoclass"
+      lean: "LocalModel.twoclass_means"
+      module: "Challenge"
+      status: "proved"
+    - source: "Paper VII, Theorem levels"
+      lean: "LocalModel.hasProd_tower"
+      module: "Challenge"
+      status: "proved"
+    - source: "Paper VII, Theorem levels"
+      lean: "LocalModel.towerConst_eq"
+      module: "Challenge"
+      status: "proved"
+    - source: "Paper VII, Theorem levels"
+      lean: "LocalModel.towerConst_three"
+      module: "Challenge"
+      status: "proved"
+    - source: "Paper VII, Theorem levels"
+      lean: "LocalModel.tendsto_towerConst"
+      module: "Challenge"
+      status: "proved"
+    - source: "averaging paper, Remark 4M"
+      lean: "LocalModel.kappa_values"
+      module: "Challenge"
+      status: "proved"
+    - source: "averaging paper, Remark 4M"
+      lean: "LocalModel.fortytwo_constants"
+      module: "Challenge"
+      status: "proved"
+    - source: "averaging paper, Lemma parity"
+      lean: "LocalModel.mulChar_apply_neg_one"
+      module: "Challenge"
+      status: "proved"
+    - source: "averaging paper, Lemma oddT"
+      lean: "LocalModel.oddFamily_legendre_odd"
+      module: "Challenge"
+      status: "proved"
+    - source: "averaging paper, Lemma oddT"
+      lean: "LocalModel.oddFamily_legendre_two"
+      module: "Challenge"
+      status: "proved"
+    - source: "averaging paper, Lemma decomp"
+      lean: "LocalModel.mulChar_neg_one_iff"
+      module: "Challenge"
+      status: "proved"
+    - source: "averaging paper, Lemma decomp"
+      lean: "LocalModel.card_odd_chars"
+      module: "Challenge"
+      status: "proved"
+    - source: "averaging paper, Lemma decomp"
+      lean: "LocalModel.sum_totient_two_adic"
+      module: "Challenge"
+      status: "proved"
+    - source: "averaging paper, Corollary Csub"
+      lean: "LocalModel.Csub_rat"
+      module: "Challenge"
+      status: "proved"
+    - source: "averaging paper, Corollary Csub"
+      lean: "LocalModel.Csub_four"
+      module: "Challenge"
+      status: "proved"
+    - source: "Paper VII, Theorem levels"
+      lean: "LocalModel.towerConst_four"
       module: "Challenge"
       status: "proved"

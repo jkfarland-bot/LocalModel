@@ -1,8 +1,8 @@
 # LocalModel
 
-Lean 4 / Mathlib formalization of the local model behind the author's mean values of `L(1, χ)` over characters of fixed order (Papers VI, VII and XI of the series, and the averaging paper). Everything here is a statement about finite averages over roots of unity: no L-function appears. The definitions of [FixedOrderFactor-lean](https://github.com/jkfarland-bot/FixedOrderFactor-lean) (`rootOfUnity`, `localTerm z x = |1 - z x|⁻²`, `muAvg r x`, the mean of `localTerm` over `μ_r`) are copied unchanged into `FixedOrderFactor/`.
+Lean 4 / Mathlib formalization of the finite part of the author's mean values of `L(1, χ)` over characters of fixed order (Papers VI, VII and XI of the series, and the averaging paper): the local model, a statement about finite averages over roots of unity, and every closed-form constant that the model produces, as identities of Euler products (`HasProd` over the primes) or of rationals, with the elementary character lemmas that decide which constant applies to a family. No L-function appears. The definitions of [FixedOrderFactor-lean](https://github.com/jkfarland-bot/FixedOrderFactor-lean) (`rootOfUnity`, `localTerm z x = |1 - z x|⁻²`, `muAvg r x`, `zetaN`, `correctionFactor`) are copied unchanged into `FixedOrderFactor/`; `LocalModel/Bernoulli.lean` adds the Bernoulli numbers `B₉` to `B₃₂`.
 
-`cosetAvg s n k x` is the mean of `|1 - z x|⁻²` over the coset `ρ_{sn}^k μ_s`, that is over the `z` with `z^s = ρ_n^k`; `jointSix x` is the joint sextic factor `(1/6) ∑_j |1 - ζ₆^j x|⁻² / (1 - Re(ζ₆^{3j}) x)`.
+`cosetAvg s n k x` is the mean of `|1 - z x|⁻²` over the coset `ρ_{sn}^k μ_s`, that is over the `z` with `z^s = ρ_n^k`; `jointSix x` is the joint sextic factor `(1/6) ∑_j |1 - ζ₆^j x|⁻² / (1 - Re(ζ₆^{3j}) x)`. `fiberFactor r q ε = (q^{r/2} + ε)²/(q^r + 1)`, `kappa r q = 2q^{r/2}/(q^r + 1)`, `familyConst N T r` the family constant over the primes outside `N` with the fixed signs on `T`, `towerConst a` the constant `C_a` of the level `2^a`, and `Csub m` the subgroup constant.
 
 ## Statements
 
@@ -15,9 +15,38 @@ Lean 4 / Mathlib formalization of the local model behind the author's mean value
 - `conditioning_factors`: divided by the `μ₄` mean, the local factor at `z` is `r(z²) u(z)` with `r(ε) = (1 + εx²)²/(1 + x⁴)` and `u(±i) = 1`.
 - `order_eight_not_rigid`: `ζ₈` and `ζ₈³` lie in the same fiber `z⁴ = -1` but their local factors differ at `x = 1/3`.
 - `model_indicator`: for a family `D` of finite sets closed under symmetric difference and a `±1`-valued `f` multiplicative for symmetric difference, `∑_{δ ∈ D} f(δ)` is `|D|` if `f ≡ 1` and `0` otherwise.
-- `local_covariance`: for `z` uniform on `μ₄`, `Cov(a, b) = (b₊ - b₋)(a(1) + a(-1) - 2a(i))/8` when `b` depends on `z²`.
 - `local_convexity`: `2 localTerm i x < localTerm 1 x + localTerm (-1) x` for `0 < |x| < 1`.
-- `prod_correlation`: strict positive correlation of independent local factors passes to finite products.
+- `hasProd_shadow`: `∏_{q ≥ 3} (1 + q⁻⁴)/(1 - q⁻⁴)² = 35π⁴/3264`.
+- `hasProd_one_add_sq`: `∏_{q ≥ 3} (1 + q⁻²) = 12/π²`.
+- `shadow_constants`: `7π⁴/1020`, `7/136`, the shadow normalization, `50/41`, `32/41`, `175/2788` and `28/697`.
+- `fiberFactor_eq`: `fiberFactor r q ε = 1 + ε κ_q` for `ε = ±1` and even `r`.
+- `fiberFactor_avg`: the two fiber factors average to `1`.
+- `hasProd_familyModel`: the Euler product of the family model with the fixed signs.
+- `familyConst_rat`: for even `r` the family constant is a rational multiple of `ζ(2)`.
+- `correctionFactor_list`: `700/697`, `252252/252215`, `1859715/1859138`.
+- `louboutin_normalized`: `35π²/272`, `700π²/6273`, `28028π²/252215`.
+- `fiber_values`: the fiber factors `9/17`, `25/17`, `81/65`, `49/65`, `289/257`.
+- `even_family_constants`: `4`, `4/9`, `20/9`, `175/612`, `35/68`, `35/612` (the `9 : 1` split), `7/36`, `35/136` and the factor `5`.
+- `hasProd_odd_zeta_two`: `∏_{q ≥ 3} (1 - q⁻²)⁻¹ = π²/8`.
+- `hasProd_odd_mean_square`: the odd-prime mean square `3π²/16`.
+- `hasProd_twoclass_denominator`: the product of the two-class denominators `768/π⁶`.
+- `twoclass_local_mean`: the two-class local mean as a rational function.
+- `twoclass_means`: `π/4`, `3/4`, `π²/24`, `π²/48`.
+- `hasProd_tower`: the Euler product of the level `2^a`.
+- `towerConst_eq`: `C_a = (1/6) ζ(2^a)²/ζ(2^{a+1}) · f_{2^{a-1}}(2)/f_{2^a}(2)`.
+- `towerConst_three`: `C₃ = 702559/3718276`.
+- `tendsto_towerConst`: `C_a → 1/6`.
+- `kappa_values`: `κ₃ = 3/5`, `κ₇ = 7/25` at `r = 2`.
+- `fortytwo_constants`: `73π²/150`, `26π²/75` and the ratio `73/52` for `M = 42`.
+- `mulChar_apply_neg_one`: `χ(-1) = (-1)^{(p-1)/ord χ}` modulo an odd prime.
+- `oddFamily_legendre_odd`: the fixed odd primes of the odd family, by quadratic reciprocity.
+- `oddFamily_legendre_two`: the value of `(2/p)` on the odd family.
+- `mulChar_neg_one_iff`: a character trivial on the subgroup of index `m` is odd iff `v₂(ord χ) = v₂(m)`.
+- `card_odd_chars`: there are `m/2` odd characters trivial on the subgroup of index `m`.
+- `sum_totient_two_adic`: `∑_{e ∣ m, v₂(e) = v₂(m)} φ(e) = m/2`.
+- `Csub_rat`: `C_sub(m) ∈ π² ℚ` for every even `m`.
+- `Csub_four`: `C_sub(4) = 7π²/68`.
+- `towerConst_four`: `C₄ = 339472339126043743/2020983092312954116`.
 
 Toolchain: `leanprover/lean4:v4.35.0`, Mathlib `v4.35.0`.
 
@@ -35,10 +64,13 @@ No `sorry`, no `native_decide`. Every result depends only on `propext`, `Classic
 - The model means are finite averages over roots of unity; the limits over primes that the papers prove (the averaging proposition, Chebotarev, the prime ideal theorem) are not formalized.
 - `model_indicator` is stated for an abstract family of finite sets with a multiplicative sign; the identification with `χ_δ(a) ψ_δ(z)` for the conditioned families is documented, not formalized.
 - Not formalized: the higher local moments `E|1 - z/q|^{-2k}` (checked in high precision), the joint factors `F_r` for `r ≥ 8` (checked as exact power series to degree 120), and Lemma quad (iii) of the averaging paper (checked for `M = 8, ..., 120`).
+- Every constant is an identity of Euler products or of rationals; that these products are the limits of the mean values over primes is proved in the papers, not here.
+- The character lemmas are stated for characters modulo a prime (`MulChar (ZMod p) ℂ`); the decomposition by order is stated through orders and counts.
+- The local covariance identity of Paper VII and the passage of positive correlation to products are proved in the development (`local_covariance'`, `prod_correlation'`) but are not among the compared statements; only `local_convexity`, which decides the sign, is.
 
 ## Sources and novelty
 
-The statements come from *A mean value for the relative class numbers of imaginary cyclic quartic fields of prime conductor* (Paper VI of the author's series), *Moments and joint laws of quartic L-values and of characters of order 2^a* (Paper VII of the author's series), *Fixed-order families: local laws, family conditions, and mean values of L(1, chi)* (Paper XI of the author's series), *Mean squares of Dirichlet L-functions at s = 1 over characters of fixed order and over subgroups* (the author's averaging paper). The table of sources, by Lean name, is in `formalization.yaml`. These are elementary identities about averages over roots of unity. The coset average is the partial-fraction argument of FixedOrderFactor applied on a coset; no novelty is claimed for the identities as such. What is offered is the machine-checked form in which the author's papers cite them. A companion paper is in preparation.
+The statements come from *A mean value for the relative class numbers of imaginary cyclic quartic fields of prime conductor* (Paper VI of the author's series), *Moments and joint laws of quartic L-values and of characters of order 2^a* (Paper VII of the author's series), *Fixed-order families: local laws, family conditions, and mean values of L(1, chi)* (Paper XI of the author's series), *Mean squares of Dirichlet L-functions at s = 1 over characters of fixed order and over subgroups* (the author's averaging paper). The table of sources, by Lean name, is in `formalization.yaml`. These are elementary identities about averages over roots of unity. The coset average is the partial-fraction argument of FixedOrderFactor applied on a coset; no novelty is claimed for the identities as such. What is offered is the machine-checked form in which the author's papers cite them. The constants are the author's; each is a finite computation from `ζ(2k) ∈ π^{2k} ℚ` and FixedOrderFactor's Euler products. The character lemmas are classical. What is offered is the checked list that the papers cite. A companion paper is in preparation.
 
 ## Authorship
 

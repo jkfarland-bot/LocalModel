@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Numerical check of the statements of LocalModel (record E1) and of the related results that stay in
-the papers.
+"""Numerical check of the statements of LocalModel: the local model and the constants.
 
 Labels: EXACT (rational, integer or group-ring arithmetic), HP (mpmath, 60 digits). Every check prints OK
 or raises. The F_8 to F_12 series and the local moments are checks only; they are not formalized.
 
 Usage: python3 check/statements.py   (needs sympy and mpmath)
 """
+
 from fractions import Fraction as Fr
 from itertools import product
 from math import comb, gcd
@@ -274,6 +274,159 @@ for r, F in Fr_closed.items():
     assert ser == cnt, r
 ok("E1.10 F_4..F_12 rational functions vs exact counts to x^120 [EXACT; a check, not a proof, for r>=8]")
 
+# ================================================================ E2
+pi = sp.pi
+z = lambda k: sp.Rational(zeta_even(k).numerator, zeta_even(k).denominator) * pi ** (2 * k)  # zeta(2k)
+# E2.1
+L2sq = sp.Rational(16, 25) * z(2) ** 3 / z(4) / sp.Rational(272, 225)
+assert sp.simplify(L2sq - 7 * pi ** 4 / 1020) == 0
+prod_odd_1pq2 = z(1) / z(2) / sp.Rational(5, 4)
+assert sp.simplify(prod_odd_1pq2 - 12 / pi ** 2) == 0
+assert sp.simplify(sp.Rational(15, 2) / pi ** 4 * sp.Rational(16, 25) * pi ** 2 / 12 - 1 / (2 * pi ** 2) * sp.Rational(4, 5)) == 0
+assert sp.simplify(sp.Rational(15, 2) / pi ** 4 * 7 * pi ** 4 / 1020 - sp.Rational(7, 136)) == 0
+assert Fr(7, 136) * Fr(50, 41) == Fr(175, 2788) and Fr(7, 136) * Fr(32, 41) == Fr(28, 697)
+assert Fr((9 + 1) ** 2, 82) == Fr(50, 41) and Fr((9 - 1) ** 2, 82) == Fr(32, 41)
+ok("E2.1 7pi^4/1020, prod_{q>=3}(1+q^-2)=12/pi^2, shadow normalization, 175/2788, 28/697, 50/41, 32/41 [EXACT]")
+
+# E2.2/E2.3 Louboutin list
+assert R(4, [2]) == Fr(35, 34)
+assert R(4, [2, 3]) == Fr(700, 697)
+assert R(6, [2, 3]) == Fr(252252, 252215)
+assert R(8, [2]) == Fr(1859715, 1859138)
+assert Fr(1, 8) * Fr(35, 34) == Fr(35, 272)
+assert Fr(1, 9) * Fr(700, 697) == Fr(700, 6273)
+assert Fr(1, 9) * Fr(252252, 252215) == Fr(28028, 252215)
+ok("E2.3 35/34, 700/697, 252252/252215, 1859715/1859138; 35/272, 700/6273, 28028/252215 [EXACT]")
+
+# E2.4 parity and fixed primes, brute force over characters (discrete log)
+def prim_root(p):
+    return sp.primitive_root(p)
+for p in sp.primerange(3, 3000):
+    g = prim_root(p)
+    for rr in sp.divisors(p - 1):
+        if rr < 2:
+            continue
+        # chi of exact order rr: chi(g)=zeta_rr^u, u unit; chi(-1) = zeta^{u (p-1)/2}
+        for uu in range(1, rr):
+            if gcd(uu, rr) != 1:
+                continue
+            e = (uu * (p - 1) // 2) % rr  # exponent of zeta_rr at -1
+            val = 1 if e == 0 else (-1 if 2 * e == rr else None)
+            assert val is not None
+            if rr % 2 == 0:
+                assert val == (-1) ** ((p - 1) // rr)
+            else:
+                assert val == 1
+ok("E2.4 parity chi(-1)=(-1)^{(p-1)/r} (r even), odd order even, all p<3000 [EXACT]")
+
+from sympy.ntheory import legendre_symbol
+for rr in [2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 24, 30]:
+    for p in sp.primerange(3, 20000):
+        if p % (2 * rr) != (1 + rr) % (2 * rr) or rr % p == 0:
+            continue
+        if rr % 4 == 0:
+            e2 = -1 if rr % 8 == 4 else 1
+            assert legendre_symbol(2, p) == e2
+        for qq in sp.primefactors(rr):
+            if qq == 2:
+                continue
+            eq = 1 if rr % 4 == 0 else (-1) ** ((qq - 1) // 2)
+            assert legendre_symbol(qq, p) == eq, (rr, p, qq)
+ok("E2.4 fixed primes of the odd family (Lemma oddT), r<=30, p<20000 [EXACT]")
+
+# E2.5 decomposition by order
+for p in sp.primerange(3, 400):
+    for d in sp.divisors(p - 1):
+        if d % 2 == 0:
+            continue
+        m = (p - 1) // d
+        # characters trivial on H (order d subgroup) = characters of order dividing m: chi = psi^j, j mod m,
+        # psi of exact order p-1 restricted... chi(g) = zeta_m^j. odd iff zeta_m^{j(p-1)/2} = -1 iff j odd (m even)
+        odd = [j for j in range(m) if (j * ((p - 1) // 2)) % m == m // 2]
+        assert odd == [j for j in range(m) if j % 2 == 1]
+        orders = {}
+        for j in odd:
+            e = m // gcd(j, m)
+            orders[e] = orders.get(e, 0) + 1
+        v2 = lambda n: (n & -n).bit_length() - 1
+        for e, c in orders.items():
+            assert v2(e) == v2(m) and c == sp.totient(e)
+        assert set(orders) == {e for e in sp.divisors(m) if v2(e) == v2(m)}
+        assert sum(sp.totient(e) for e in orders) == m // 2
+ok("E2.5 decomposition of X_p^-(H) by exact order, sum phi(e) = m/2, p<400 [EXACT]")
+
+# E2.6 C_sub(m) in pi^2 Q, and the table values
+def C_sub(m):
+    v2 = lambda n: (n & -n).bit_length() - 1
+    T = [qq for qq in sp.primefactors(m) if qq != 2] + ([2] if m % 4 == 0 else [])
+    def eps(qq):
+        if qq == 2:
+            return -1 if m % 8 == 4 else 1
+        return 1 if m % 4 == 0 else (-1) ** ((qq - 1) // 2)
+    tot = Fr(0)
+    for e in sp.divisors(m):
+        if v2(e) != v2(m):
+            continue
+        c = zeta_ratio_sq(e) * Fr(1, 6)  # zeta(2)=pi^2/6
+        for qq in T:
+            c *= Fr((qq ** (e // 2) + eps(qq)) ** 2, qq ** e + 1)
+        tot += Fr(2 * int(sp.totient(e)), m) * c
+    return tot  # times pi^2
+table = {4: 1.01599, 6: 1.59908, 8: 1.86484, 10: 2.45821, 12: 1.47880, 210: 1.64345, 2310: 1.64454}
+for m, val in table.items():
+    got = float(C_sub(m)) * float(mp.pi ** 2)
+    assert abs(got - val) < 6e-6, (m, got, val)
+ok("E2.6 C_sub(m) = pi^2 * rational; table values m=4..12, 210, 2310 reproduced [EXACT rational, value to 5e-6]")
+
+# E2.7 even family
+f4_2, f4_tot = Fr(68, 45), None
+odd_f4 = Fr(35, 272)  # prod_{q>=3} f4(q) / pi^2  (= R_4({2}) * zeta^(2)(2)/pi^2 = 35/34 * 1/8)
+assert Fr(35, 34) * Fr(1, 8) == odd_f4
+w_fac = {1: Fr(4), -1: Fr(4, 9)}
+assert (w_fac[1] + w_fac[-1]) / 2 == Fr(20, 9)
+mean = Fr(20, 9) * odd_f4
+assert mean == Fr(175, 612)
+assert w_fac[1] * odd_f4 == Fr(35, 68) and w_fac[-1] * odd_f4 == Fr(35, 612)
+assert (Fr(35, 68)) / Fr(35, 612) == 9
+assert (Fr(175, 612) + Fr(7, 68)) / 2 == Fr(7, 36)
+assert Fr(7, 36) * 6 == Fr(7, 6) * Fr(1)  # = zeta(2) R_4(empty)/pi^2 = (1/6)(7/6)
+assert 2 * odd_f4 == Fr(35, 136)
+assert Fr(4) * Fr(5, 4) == 5 and Fr(5) * Fr(7, 136) == Fr(35, 136)
+ok("E2.7 175/612, 35/68, 35/612 (9:1), 20/9, (175/612+7/68)/2 = 7/36, 35/136 = 5*7/136 [EXACT]")
+
+# E2.8 two-class constants
+odd_zeta2 = z(1) * sp.Rational(3, 4)          # prod_{q>=3}(1-q^-2)^-1 = pi^2/8
+assert sp.simplify(odd_zeta2 - pi ** 2 / 8) == 0
+sq = z(1) ** 3 / z(2) * sp.Rational(3, 4) ** 3 / sp.Rational(15, 16)  # prod (1+y)/(1-y)^2 = (1-y^2)/(1-y)^3: zeta(2)^3/zeta(4), odd part
+assert sp.simplify(sq - 3 * pi ** 2 / 16) == 0
+assert sp.simplify(2 / pi * pi ** 2 / 8 - pi / 4) == 0
+assert sp.simplify((2 / pi) ** 2 * 3 * pi ** 2 / 16 - sp.Rational(3, 4)) == 0
+B = sp.Rational(2, 3)
+assert sp.simplify(B * pi ** 2 / 8 / 2 - pi ** 2 / 24) == 0
+assert sp.simplify(B ** 2 * 3 * pi ** 2 / 16 / 4 - pi ** 2 / 48) == 0
+den = 1 / (z(1) * sp.Rational(3, 4) * z(2) * sp.Rational(15, 16))
+assert sp.simplify(1 / den - pi ** 6 / 768) == 0
+xx = sp.symbols("xx")
+# local mean of |1-X/q|^{-2}(1 - chi X^2/q)^{-1} over mu_4, x = chi/q, |x| = 1/q:
+qq_ = sp.symbols("qq", positive=True)
+for chi in [1, -1]:
+    xv = chi / qq_
+    lm = sum(1 / sp.expand((1 - zz / qq_) * (1 - sp.conjugate(zz) / qq_)) / (1 - chi * zz ** 2 / qq_) for zz in [1, -1, I, -I]) / 4
+    formula = (1 + xv ** 2 * (1 + xv) / (1 - xv)) / ((1 - xv ** 2) ** 2 * (1 + xv ** 2))
+    assert sp.simplify(lm - formula) == 0
+ok("E2.8 pi^2/8, 3pi^2/16, pi/4, 3/4, pi^2/24, pi^2/48, pi^6/768, the local mean formula [EXACT]")
+
+# E2.9 level 2^a
+def f_n2(n):
+    x = Fr(1, 2)
+    return (1 + x ** n) / ((1 - x ** 2) * (1 - x ** n))
+def C_a(a):
+    return Fr(1, 6) * zeta_ratio_sq(2 ** a) * f_n2(2 ** (a - 1)) / f_n2(2 ** a)
+assert C_a(3) == Fr(702559, 3718276)
+assert C_a(4) == Fr(339472339126043743, 2020983092312954116)
+assert f_n2(4) / f_n2(8) == Fr(289, 257)
+assert abs(float(C_a(8)) - 1 / 6) < 1e-15
+ok("E2.9 C_3 = 702559/3718276, C_4, 289/257, C_a -> 1/6 [EXACT]")
 # Extra checks of the exact Lean forms
 x = mp.mpf(1) / 5
 # jointSix_eq: (1/6) sum_j |1 - w^j x|^-2 / (1 - Re(w^{3j}) x) = (1 + 2x^4 + x^6)/((1-x^2)^2 (1-x^6))
