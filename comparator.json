@@ -1,0 +1,25 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "LocalModel.cosetAvg_eq",
+    "LocalModel.muAvg_tower",
+    "LocalModel.weighted_tower",
+    "LocalModel.cosetAvg_fiber",
+    "LocalModel.jointSix_eq",
+    "LocalModel.quartic_rigidity",
+    "LocalModel.conditioning_factors",
+    "LocalModel.order_eight_not_rigid",
+    "LocalModel.model_indicator",
+    "LocalModel.local_covariance",
+    "LocalModel.local_convexity",
+    "LocalModel.prod_correlation"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

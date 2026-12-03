@@ -1,0 +1,196 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "LocalModel: cosets, shadows and conditioned models for characters of fixed order"
+  description: >-
+    cosetAvg_eq: for |x| < 1, cosetAvg s n k x = (1 - x^{2s})/(1 - x²) · |1 - ρ_n^k x^s|⁻² (the
+    coset average). muAvg_tower: muAvg (s n) x = (1 - x^{2s})/(1 - x²) · muAvg n (x^s) (the tower of
+    shadows). weighted_tower: the same identity with arbitrary partner weights V(z^s) (the shadow
+    theorem in the model, factor by factor). cosetAvg_fiber: for h ≥ 1, the means over the two
+    fibers z^h = ±1 of μ_{2h} are muAvg (2h) x · (1 ± x^h)²/(1 + x^{2h}). jointSix_eq: jointSix x =
+    (1 + 2x⁴ + x⁶)/((1 - x²)²(1 - x⁶)). quartic_rigidity: at χ(q) = ±i the local factor is (1 +
+    x²)⁻¹; at ±1 it is (1 + x²)/(1 - x²)² · u(±1) with u(±1) = (1 ± x)²/(1 + x²) and u(1) + u(-1) =
+    2. conditioning_factors: divided by the μ₄ mean, the local factor at z is r(z²) u(z) with r(ε) =
+    (1 + εx²)²/(1 + x⁴) and u(±i) = 1. order_eight_not_rigid: ζ₈ and ζ₈³ lie in the same fiber z⁴ =
+    -1 but their local factors differ at x = 1/3. model_indicator: for a family D of finite sets
+    closed under symmetric difference and a ±1-valued f multiplicative for symmetric difference,
+    ∑_{δ ∈ D} f(δ) is |D| if f ≡ 1 and 0 otherwise. local_covariance: for z uniform on μ₄, Cov(a, b)
+    = (b₊ - b₋)(a(1) + a(-1) - 2a(i))/8 when b depends on z². local_convexity: 2 localTerm i x <
+    localTerm 1 x + localTerm (-1) x for 0 < |x| < 1. prod_correlation: strict positive correlation
+    of independent local factors passes to finite products.
+  authors:
+    - "Joseph S. Farland"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Joseph S. Farland"
+
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11M06", "11N37", "11R18", "68V20"]
+
+sources:
+  - title: "A mean value for the relative class numbers of imaginary cyclic quartic fields of prime conductor"
+    authors:
+      - "Joseph S. Farland"
+    type: "paper"
+    location: "Preprint (Paper VI of the author's series), 2026"
+    relationship: "formalizes"
+    note: >-
+      The paper and this formalization have the same author. Formalized from it: muAvg_tower,
+      weighted_tower, quartic_rigidity, conditioning_factors. The limits over primes and all
+      analytic statements of the paper are not formalized.
+    license: "CC-BY-4.0"
+    author_endorsement: "participated"
+  - title: "Moments and joint laws of quartic L-values and of characters of order 2^a"
+    authors:
+      - "Joseph S. Farland"
+    type: "paper"
+    location: "Preprint (Paper VII of the author's series), 2026"
+    relationship: "formalizes"
+    note: >-
+      The paper and this formalization have the same author. Formalized from it: weighted_tower,
+      local_covariance, local_convexity, prod_correlation. The limits over primes and all analytic
+      statements of the paper are not formalized.
+    license: "CC-BY-4.0"
+    author_endorsement: "participated"
+  - title: "Fixed-order families: local laws, family conditions, and mean values of L(1, chi)"
+    authors:
+      - "Joseph S. Farland"
+    type: "paper"
+    location: "Preprint (Paper XI of the author's series), 2026"
+    relationship: "formalizes"
+    note: >-
+      The paper and this formalization have the same author. Formalized from it: cosetAvg_eq,
+      muAvg_tower, cosetAvg_fiber, jointSix_eq, order_eight_not_rigid. The limits over primes and
+      all analytic statements of the paper are not formalized.
+    license: "CC-BY-4.0"
+    author_endorsement: "participated"
+  - title: "Mean squares of Dirichlet L-functions at s = 1 over characters of fixed order and over subgroups"
+    authors:
+      - "Joseph S. Farland"
+    type: "paper"
+    location: "Preprint (the author's averaging paper), 2026"
+    relationship: "formalizes"
+    note: >-
+      The paper and this formalization have the same author. Formalized from it: cosetAvg_fiber,
+      model_indicator. The limits over primes and all analytic statements of the paper are not
+      formalized.
+    license: "CC-BY-4.0"
+    author_endorsement: "participated"
+
+related_formalizations:
+  - id: "https://doi.org/10.5281/zenodo.23489277"
+    relationship: "builds-on"
+    note: "FixedOrderFactor-lean by the same author (the factor 35/34). Its definitions are copied unchanged into FixedOrderFactor/ (zetaN, correctionFactor, rootOfUnity, localTerm, muAvg and the lemmas they use)."
+
+status:
+  scope: >-
+    Formalized: the results listed under alignment. Not formalized: The model means are finite
+    averages over roots of unity; the limits over primes that the papers prove (the averaging
+    proposition, Chebotarev, the prime ideal theorem) are not formalized. model_indicator is stated
+    for an abstract family of finite sets with a multiplicative sign; the identification with χ_δ(a)
+    ψ_δ(z) for the conditioned families is documented, not formalized. Not formalized: the higher
+    local moments E|1 - z/q|^{-2k} (checked in high precision), the joint factors F_r for r ≥ 8
+    (checked as exact power series to degree 120), and Lemma quad (iii) of the averaging paper
+    (checked for M = 8, ..., 120).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Claude (Anthropic)"]
+      framework: "Claude.ai with code execution"
+      tool_setup: >-
+        AI-assisted: the Lean code was drafted and repaired by Claude against the author's
+        statements and proofs, compiled with lake, and the export of Solution was checked with the
+        Lean kernel, nanoda and con-ron through lake comparator.
+      cost:
+        wall_time: "about one day for the four E-series records"
+        spend_usd: "subscription-based"
+        hardware: "API-only plus cloud workspace"
+      prompting_notes: "The model was given the statements of the E-series papers and asked to formalize the finite results without sorry or native_decide."
+  spend_usd: "subscription-based"
+  notes: >-
+    The author chose the scope: the finite results of Papers VI, VII and XI and the averaging paper,
+    split into four records, so that the papers can cite them instead of reproving them.
+
+fidelity:
+  divergences: >-
+    The model means are finite averages over roots of unity; the limits over primes that the papers
+    prove (the averaging proposition, Chebotarev, the prime ideal theorem) are not formalized.
+    model_indicator is stated for an abstract family of finite sets with a multiplicative sign; the
+    identification with χ_δ(a) ψ_δ(z) for the conditioned families is documented, not formalized.
+    Not formalized: the higher local moments E|1 - z/q|^{-2k} (checked in high precision), the joint
+    factors F_r for r ≥ 8 (checked as exact power series to degree 120), and Lemma quad (iii) of the
+    averaging paper (checked for M = 8, ..., 120).
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Joseph S. Farland"
+  notes: >-
+    The definitions in Challenge.lean are copied verbatim from the development and compared by
+    Comparator, bodies included (no definition holes). check/statements.py recomputes the coset and
+    shadow identities for all r ≤ 24 and s ∣ r as power series to x⁸⁰ in ℤ[w]/(w^{r/s} - 1), the
+    fiber, rigidity and conditioning factors and the local covariance symbolically, Lemma model (i)
+    on the finite groups ∏_{q ∣ M} μ_r for M ≤ 120, the joint factors F₄ to F₁₂ against exact counts
+    to degree 120, and the local moments in 60-digit arithmetic. No external referee has reviewed
+    the formalization. These are elementary identities about averages over roots of unity. The coset
+    average is the partial-fraction argument of FixedOrderFactor applied on a coset; no novelty is
+    claimed for the identities as such. What is offered is the machine-checked form in which the
+    author's papers cite them.
+
+alignment:
+  namespace: "LocalModel"
+  statements:
+    - source: "Paper XI, Lemma coset"
+      lean: "LocalModel.cosetAvg_eq"
+      module: "Challenge"
+      status: "proved"
+    - source: "Paper XI, Theorem tower (local step); Paper VI, Lemma local"
+      lean: "LocalModel.muAvg_tower"
+      module: "Challenge"
+      status: "proved"
+    - source: "Paper VI, Theorem shadow and Paper VII, Theorem shpart (model step)"
+      lean: "LocalModel.weighted_tower"
+      module: "Challenge"
+      status: "proved"
+    - source: "Paper XI, Lemma factors (ii); averaging paper, Lemma coset"
+      lean: "LocalModel.cosetAvg_fiber"
+      module: "Challenge"
+      status: "proved"
+    - source: "Paper XI, Lemma Fr (r = 6)"
+      lean: "LocalModel.jointSix_eq"
+      module: "Challenge"
+      status: "proved"
+    - source: "Paper VI, Lemma inert"
+      lean: "LocalModel.quartic_rigidity"
+      module: "Challenge"
+      status: "proved"
+    - source: "Paper VI, Corollary shadow (ii), (iii)"
+      lean: "LocalModel.conditioning_factors"
+      module: "Challenge"
+      status: "proved"
+    - source: "Paper XI, after Theorem tower"
+      lean: "LocalModel.order_eight_not_rigid"
+      module: "Challenge"
+      status: "proved"
+    - source: "averaging paper, Lemma model (i), abstract form"
+      lean: "LocalModel.model_indicator"
+      module: "Challenge"
+      status: "proved"
+    - source: "Paper VII, Lemma localcov"
+      lean: "LocalModel.local_covariance"
+      module: "Challenge"
+      status: "proved"
+    - source: "Paper VII, Lemma localcov"
+      lean: "LocalModel.local_convexity"
+      module: "Challenge"
+      status: "proved"
+    - source: "Paper VII, Lemma localcov (product step)"
+      lean: "LocalModel.prod_correlation"
+      module: "Challenge"
+      status: "proved"
