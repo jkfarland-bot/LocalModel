@@ -22,7 +22,7 @@ lemma localTerm_neg_I' (y : ℝ) : localTerm (-Complex.I) y = 1 / (1 + y ^ 2) :=
 lemma muAvg_four {x : ℝ} (hx : |x| < 1) :
     muAvg 4 x = (1 + x ^ 4) / ((1 - x ^ 2) * (1 - x ^ 4)) := muAvg_eq' (by norm_num) hx
 
-/-- **Quartic rigidity and the split factors** (Paper VI, Lemma 3.4). At `χ(q) = ±i` the local factor
+/-- **Quartic rigidity and the split factors**. At `χ(q) = ±i` the local factor
 is `(1 + x²)⁻¹` for both values; at `χ(q) = ±1` it is `(1 + x²)/(1 - x²)² · u(±1)` with
 `u(±1) = (1 ± x)²/(1 + x²)`, and `u(1) + u(-1) = 2`. -/
 theorem quartic_rigidity' (x : ℝ) (hx : |x| < 1) :
@@ -40,7 +40,7 @@ theorem quartic_rigidity' (x : ℝ) (hx : |x| < 1) :
   · rw [localTerm_neg_one']; field_simp; ring
   · field_simp; ring
 
-/-- **Conditioning factors** (Paper VI, Corollary 3.6(iii)). Divided by the order-four mean, the local
+/-- **Conditioning factors**. Divided by the order-four mean, the local
 factor at `χ(q) = z` is `r(z²) u(z)`, with `r(ε) = (1 + εx²)²/(1 + x⁴)` (at `x = 1/q`:
 `(q² + ε)²/(q⁴ + 1)`) and `u(±i) = 1`. -/
 theorem conditioning_factors' {x : ℝ} (hx : |x| < 1) :
@@ -106,7 +106,7 @@ theorem order_eight_not_rigid' :
   rw [div_eq_div_iff hd1.ne' hd3.ne'] at h
   nlinarith
 
-/-- **The conditioned model** (the averaging paper, Lemma 2.2(i)). Let `D` be a finite family of finite
+/-- **The conditioned model**. Let `D` be a finite family of finite
 sets closed under symmetric difference and containing `∅`, and `f` a `±1`-valued function on `D` that
 is multiplicative for symmetric difference (for example `δ ↦ χ_δ(a) ψ_δ(z)`). Then
 `∑_{δ ∈ D} f(δ)` is `|D|` if `f ≡ 1` on `D` and `0` otherwise. -/
@@ -131,7 +131,7 @@ theorem model_indicator' {ι : Type*} [DecidableEq ι] (D : Finset (Finset ι))
       rw [Finset.sum_congr rfl (fun a ha => hfmul a ha a0 ha0), ← Finset.sum_mul, ha0']; ring
     linarith
 
-/-- **Local covariance** (Paper VII, Lemma 4.6). For `z` uniform on `μ₄`, `a` any function and `b` a
+/-- **Local covariance**. For `z` uniform on `μ₄`, `a` any function and `b` a
 function of `z²`, `Cov(a, b) = (b₊ - b₋)(a(1) + a(-1) - 2a(i))/8` (with `a(i) = a(-i)`). -/
 theorem local_covariance' (a1 am ai bp bm : ℝ) :
     ((a1 + am) * bp + 2 * ai * bm) / 4 - (a1 + am + 2 * ai) / 4 * ((bp + bm) / 2) =

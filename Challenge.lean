@@ -172,7 +172,7 @@ theorem cosetAvg_fiber {h : ℕ} (hh : 0 < h) {x : ℝ} (hx : |x| < 1) :
 theorem jointSix_eq {x : ℝ} (hx : |x| < 1) :
     jointSix x = (1 + 2 * x ^ 4 + x ^ 6) / ((1 - x ^ 2) ^ 2 * (1 - x ^ 6)) := sorry
 
-/-- **Quartic rigidity and the split factors** (Paper VI, Lemma 3.4). At `χ(q) = ±i` the local factor
+/-- **Quartic rigidity and the split factors** (companion paper, Theorem 4.1). At `χ(q) = ±i` the local factor
 is `(1 + x²)⁻¹` for both values; at `χ(q) = ±1` it is `(1 + x²)/(1 - x²)² · u(±1)` with
 `u(±1) = (1 ± x)²/(1 + x²)`, and `u(1) + u(-1) = 2`. -/
 theorem quartic_rigidity (x : ℝ) (hx : |x| < 1) :
@@ -181,7 +181,7 @@ theorem quartic_rigidity (x : ℝ) (hx : |x| < 1) :
     localTerm (-1) x = (1 + x ^ 2) / (1 - x ^ 2) ^ 2 * ((1 - x) ^ 2 / (1 + x ^ 2)) ∧
     (1 + x) ^ 2 / (1 + x ^ 2) + (1 - x) ^ 2 / (1 + x ^ 2) = 2 := sorry
 
-/-- **Conditioning factors** (Paper VI, Corollary 3.6(iii)). Divided by the order-four mean, the local
+/-- **Conditioning factors** (companion paper, Corollary 4.2). Divided by the order-four mean, the local
 factor at `χ(q) = z` is `r(z²) u(z)`, with `r(ε) = (1 + εx²)²/(1 + x⁴)` (at `x = 1/q`:
 `(q² + ε)²/(q⁴ + 1)`) and `u(±i) = 1`. -/
 theorem conditioning_factors {x : ℝ} (hx : |x| < 1) :
@@ -196,7 +196,7 @@ theorem order_eight_not_rigid :
     rootOfUnity 8 1 ^ 4 = -1 ∧ rootOfUnity 8 3 ^ 4 = -1 ∧
     localTerm (rootOfUnity 8 1) (1 / 3) ≠ localTerm (rootOfUnity 8 3) (1 / 3) := sorry
 
-/-- **The conditioned model** (the averaging paper, Lemma 2.2(i)). Let `D` be a finite family of finite
+/-- **The conditioned model** (companion paper, Theorem 5.1). Let `D` be a finite family of finite
 sets closed under symmetric difference and containing `∅`, and `f` a `±1`-valued function on `D` that
 is multiplicative for symmetric difference (for example `δ ↦ χ_δ(a) ψ_δ(z)`). Then
 `∑_{δ ∈ D} f(δ)` is `|D|` if `f ≡ 1` on `D` and `0` otherwise. -/
@@ -221,7 +221,7 @@ theorem hasProd_one_add_sq :
     HasProd (fun q : {q : Nat.Primes // q ∉ ({two} : Finset Nat.Primes)} =>
         1 + (1 / (q : ℝ)) ^ 2) (12 / π ^ 2) := sorry
 
-/-- The constants of the quadratic shadow (Paper VI, Corollary 3.6): the model mean `7π⁴/1020` of
+/-- The constants of the quadratic shadow (companion paper, Proposition 6.1): the model mean `7π⁴/1020` of
 `L(2, χ_p)²`, the shadow mean `7/136`, the normalization of the shadow, the conditioning factors
 `50/41` and `32/41` at `q = 3`, and the conditional means `175/2788` and `28/697`. -/
 theorem shadow_constants :

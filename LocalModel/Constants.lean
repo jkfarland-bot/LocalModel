@@ -76,7 +76,7 @@ theorem hasProd_one_add_sq' :
   · have : π ≠ 0 := pi_ne_zero
     field_simp; ring
 
-/-- The constants of the quadratic shadow (Paper VI, Corollary 3.6): the model mean `7π⁴/1020` of
+/-- The constants of the quadratic shadow: the model mean `7π⁴/1020` of
 `L(2, χ_p)²`, the shadow mean `7/136`, the normalization of the shadow, the conditioning factors
 `50/41` and `32/41` at `q = 3`, and the conditional means `175/2788` and `28/697`. -/
 theorem shadow_constants' :
