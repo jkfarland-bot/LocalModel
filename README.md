@@ -1,5 +1,7 @@
 # LocalModel
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24808629.svg)](https://doi.org/10.5281/zenodo.24808629)
+
 Lean 4 / Mathlib formalization of the finite part of the author's mean values of `L(1, χ)` over characters of fixed order: the local model, a statement about finite averages over roots of unity, and every closed-form constant that the model produces, as identities of Euler products (`HasProd` over the primes) or of rationals, with the elementary character lemmas that decide which constant applies to a family. No L-function appears. The definitions of [FixedOrderFactor-lean](https://github.com/jkfarland-bot/FixedOrderFactor-lean) (`rootOfUnity`, `localTerm z x = |1 - z x|⁻²`, `muAvg r x`, `zetaN`, `correctionFactor`) are copied unchanged into `FixedOrderFactor/`; `LocalModel/Bernoulli.lean` adds the Bernoulli numbers `B₉` to `B₃₂`.
 
 `cosetAvg s n k x` is the mean of `|1 - z x|⁻²` over the coset `ρ_{sn}^k μ_s`, that is over the `z` with `z^s = ρ_n^k`; `jointSix x` is the joint sextic factor `(1/6) ∑_j |1 - ζ₆^j x|⁻² / (1 - Re(ζ₆^{3j}) x)`. `fiberFactor r q ε = (q^{r/2} + ε)²/(q^r + 1)`, `kappa r q = 2q^{r/2}/(q^r + 1)`, `familyConst N T r` the family constant over the primes outside `N` with the fixed signs on `T`, `towerConst a` the constant `C_a` of the level `2^a`, and `Csub m` the subgroup constant.
@@ -70,7 +72,7 @@ No `sorry`, no `native_decide`. Every result depends only on `propext`, `Classic
 
 ## Sources and novelty
 
-The statements, with proofs that follow the formal ones, are in the companion paper *The local model and the constants of fixed-order mean values of L(1, chi), formalized in Lean*, which also gives the correspondence with the Lean names. These are elementary identities about averages over roots of unity. The coset average is the partial-fraction argument of FixedOrderFactor applied on a coset; no novelty is claimed for the identities as such. What is offered is the machine-checked form. The constants are the author's; each is a finite computation from `ζ(2k) ∈ π^{2k} ℚ` and FixedOrderFactor's Euler products. The character lemmas are classical. What is offered is the checked list.
+The statements, with proofs that follow the formal ones, are in the companion paper *The local model and the constants of fixed-order mean values of L(1, chi), formalized in Lean* ([10.5281/zenodo.24808883](https://doi.org/10.5281/zenodo.24808883)), which also gives the correspondence with the Lean names. These are elementary identities about averages over roots of unity. The coset average is the partial-fraction argument of FixedOrderFactor applied on a coset; no novelty is claimed for the identities as such. What is offered is the machine-checked form. The constants are the author's; each is a finite computation from `ζ(2k) ∈ π^{2k} ℚ` and FixedOrderFactor's Euler products. The character lemmas are classical. What is offered is the checked list.
 
 ## Authorship
 
@@ -78,4 +80,8 @@ The mathematics and the statements are the author's, who chose the scope. The Le
 
 ## Citation
 
-`CITATION.cff` has the entry. The Zenodo DOI is added at the first release.
+Cite all versions with [10.5281/zenodo.24808629](https://doi.org/10.5281/zenodo.24808629), or v1.0.0 with
+[10.5281/zenodo.24808630](https://doi.org/10.5281/zenodo.24808630). `CITATION.cff` has the full entry.
+
+The companion paper, *The local model and the constants of fixed-order mean values of L(1, χ), formalized in Lean*, is [10.5281/zenodo.24808883](https://doi.org/10.5281/zenodo.24808883) (v1.0:
+[10.5281/zenodo.24808884](https://doi.org/10.5281/zenodo.24808884)).
